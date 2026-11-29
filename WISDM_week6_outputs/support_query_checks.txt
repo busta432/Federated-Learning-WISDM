@@ -1,0 +1,9 @@
+PASS: every model window has exactly one role
+PASS: support windows end at or before the boundary
+PASS: query windows start at or after the boundary
+PASS: purged windows cross the boundary
+PASS: no raw accelerometer sample shared by support and query
+PASS: no raw gyroscope sample shared by support and query
+PASS: each recording uses one accel file and one gyro file
+PASS: every recording has support and query windows
+PASS: test windows match the Week 5 frozen manifest
