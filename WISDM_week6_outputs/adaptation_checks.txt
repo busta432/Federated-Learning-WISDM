@@ -1,0 +1,11 @@
+global checkpoint: fedavg_selected.pt sha256 48dac990a1db509c0ab7d8596c9bf3ef753bb350974168187ce96818f91a3bc2
+PASS: 'none' returns exactly the global weights
+PASS: lr = 0 leaves the global weights unchanged
+PASS: lr0.01_e3 changes the weights
+PASS: global weights unchanged in memory after adapting
+PASS: global checkpoint file unchanged on disk
+PASS: user B's adapted model does not depend on user A
+PASS: different users get different adapted models
+PASS: adapted weights share no memory with the global or another user
+PASS: adaptation is reproducible
+PASS: updates use only the user's own support windows

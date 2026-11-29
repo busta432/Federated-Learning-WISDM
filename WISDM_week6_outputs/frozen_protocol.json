@@ -1,0 +1,83 @@
+{
+  "frozen_at": "2026-11-30 00:30:01",
+  "dataset": "WISDM watch accelerometer + gyroscope, 30 features (HAR-PMD out of scope)",
+  "global_checkpoint": {
+    "file": "WISDM_week5_outputs\\fedavg_selected.pt",
+    "sha256": "48dac990a1db509c0ab7d8596c9bf3ef753bb350974168187ce96818f91a3bc2",
+    "tag": "fedavg_E3",
+    "round": 98
+  },
+  "scaler": "WISDM_baseline_outputs\\scaler.joblib",
+  "support_query": {
+    "support_fraction": 0.2,
+    "window_s": 10.0,
+    "rule": "support = windows ending at or before 20% of each recording's duration; query = windows starting at or after it; crossing windows purged",
+    "manifest": "support_query_manifest.csv",
+    "manifest_sha256": "ec9ee6dc426e8b6c66b73939fbd23a477c407a8ca8e79e9332a33ea0021a88d6"
+  },
+  "adaptation": {
+    "optimizer": "SGD",
+    "momentum": 0.0,
+    "batch_size": 64,
+    "loss": "cross-entropy",
+    "start": "fresh copy of the global checkpoint for every user",
+    "data": "only the user's own support windows",
+    "seed": "SEED + user id",
+    "SEED": 42
+  },
+  "candidates": [
+    {
+      "name": "none",
+      "lr": 0.0,
+      "epochs": 0
+    },
+    {
+      "name": "lr0.001_e1",
+      "lr": 0.001,
+      "epochs": 1
+    },
+    {
+      "name": "lr0.01_e1",
+      "lr": 0.01,
+      "epochs": 1
+    },
+    {
+      "name": "lr0.01_e3",
+      "lr": 0.01,
+      "epochs": 3
+    }
+  ],
+  "selection_rule": "max mean validation-user query Macro F1 (18 labels, zero_division=0); ties -> earliest candidate in the list ('none' first)",
+  "selected": {
+    "name": "lr0.01_e3",
+    "lr": 0.01,
+    "epochs": 3
+  },
+  "validation_mean_user_query_macro_f1": 0.5535600123024614,
+  "validation_users": [
+    1603,
+    1606,
+    1610,
+    1611,
+    1615,
+    1619,
+    1622,
+    1630,
+    1635,
+    1644
+  ],
+  "test_users": [
+    1600,
+    1601,
+    1602,
+    1608,
+    1612,
+    1613,
+    1614,
+    1633,
+    1636,
+    1649
+  ],
+  "metric": "per-user query Macro F1 over all 18 label IDs, zero_division=0; summary = unweighted mean over users",
+  "test_query_scored_before_freeze": false
+}
