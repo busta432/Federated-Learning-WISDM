@@ -39,7 +39,7 @@
     "val_macro_f1": 0.5736294003938576,
     "training_updates": 14700,
     "update_unit": "client SGD steps (batch 64) to the selected round; 98 global rounds",
-    "runtime_s": 16.340403999958653,
+    "runtime_s": 10.967244299999948,
     "settings": {
       "lr": 0.01,
       "lr_note": "protocol value: both FedAvg candidates at lr 0.01",
@@ -48,6 +48,28 @@
       "rounds": 100,
       "seed": 42,
       "batch_size": 64
+    }
+  },
+  "fedavg_reassigned": {
+    "method": "FedAvg (E=3), reassigned clients",
+    "kind": "torch",
+    "clients": "31 artificial clients (random repartition, seed 42, original sizes)",
+    "checkpoint": "WISDM_week5_outputs\\fedavg_reassigned_selected.pt",
+    "selected_at": "round 95 of 100",
+    "val_macro_f1": 0.5730960244839659,
+    "training_updates": 14250,
+    "update_unit": "client SGD steps (batch 64) to the selected round; 95 global rounds",
+    "runtime_s": 10.45660850000013,
+    "settings": {
+      "lr": 0.01,
+      "lr_note": "protocol value: both FedAvg candidates at lr 0.01",
+      "local_epochs": 3,
+      "clients_per_round": 10,
+      "rounds": 100,
+      "seed": 42,
+      "batch_size": 64,
+      "reassignment_manifest": "reassignment_manifest.csv",
+      "reassign_seed": 42
     }
   }
 }

@@ -1,0 +1,7 @@
+PASS: every original window appears exactly once
+PASS: same multiset of feature rows
+PASS: original_client is the true participant
+PASS: artificial client sizes equal the original sizes
+PASS: class totals unchanged
+PASS: reproducible with the same seed
+moved: 0.9682
